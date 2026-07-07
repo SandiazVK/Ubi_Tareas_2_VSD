@@ -89,35 +89,51 @@ export function makeMemberRows(data, selectedParties, selectedState) {
 
     let rows = "";
 
-        members
-            .filter(member =>
-                selectedParties.includes(member.party)
-            )
-            .filter(member =>
-                selectedState === ""
-                || member.state === selectedState
-            )
+    members
+        .filter(member =>
+            selectedParties.includes(member.party)
+        )
+        .filter(member =>
+            selectedState === "" ||
+            member.state === selectedState
+        )
         .forEach(member => {
 
-        const fullName =
-            member.first_name +
-            " " +
-            (member.middle_name || "") +
-            " " +
-            member.last_name;
+            const fullName =
+                `${member.first_name}
+                ${member.middle_name || ""}
+                ${member.last_name}`;
 
-        rows += `
-            <tr>
-                <td>
-                <a href="${member.url}" target="_blank">${fullName}</a>
-                </td>
-                <td>${member.party}</td>
-                <td>${member.state}</td>
-                <td>${member.seniority}</td>
-                <td>${member.votes_with_party_pct}</td>
-            </tr>
-        `;
-    });
+            let memberName;
+
+            if (member.url) {
+
+                memberName = `
+                    <a href="${member.url}" target="_blank">
+                        ${fullName}
+                    </a>
+                `;
+
+            } else {
+
+                memberName = fullName;
+
+            }
+
+            const votes =
+                member.votes_with_party_pct ?? "N/A";
+
+            rows += `
+                <tr>
+                    <td>${memberName}</td>
+                    <td>${member.party}</td>
+                    <td>${member.state}</td>
+                    <td>${member.seniority}</td>
+                    <td>${votes}</td>
+                </tr>
+            `;
+
+        });
 
     return rows;
 }

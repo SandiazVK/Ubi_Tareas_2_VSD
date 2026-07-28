@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="57x57" href="img/Favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="img/Favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="img/Favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="img/Favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="img/Favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="img/Favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="img/Favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="img/Favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="img/Favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192"  href="img/Favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/Favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="img/Favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="img/Favicon/favicon-16x16.png">
+    <!-- <link rel="manifest" href="/manifest.json"> -->
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">    
+</head>
+<body>
+    <div class="container">
+
+        <!-- Header -->
+        <header class="d-flex justify-content-between align-items-center py-4">
+
+            <div>
+                <img src="img/logo.png" alt="TGIF Logo" width="60">
+                <span class="fs-2 fw-bold">TGIF</span>
+            </div>
+
+            <div>
+                <i class="bi bi-envelope-fill"></i>
+                <a href="mailto:info@tgif.net">info@tgif.net</a>
+            </div>
+
+        </header>
+
+        <!-- Nav -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light border">
+
+            <div class="container-fluid">
+
+                <a class="navbar-brand nav-link" href="index.html">
+                    Home
+                </a>
+
+                <!-- Congress 113 -->
+                <div class="dropdown">
+
+                    <a id="nav-congress"
+                        class="btn btn-light dropdown-toggle nav-link"
+                        href="members.html"
+                        role="button"
+                        data-bs-toggle="dropdown">
+
+                        Congress 113
+
+                    </a>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+                            <a id="nav-house"
+                            class="dropdown-item"
+                            href="members.html?chamber=house">
+                                House
+                            </a>
+                        </li>
+
+                        <li>
+                            <a id="nav-senate" 
+                            class="dropdown-item"
+                            href="members.html?chamber=senate">
+                                Senate
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Attendance -->
+            <div class="dropdown">
+
+            <a class="btn btn-light dropdown-toggle nav-link"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown">
+
+                Attendance
+
+            </a>
+
+            <ul class="dropdown-menu">
+
+                <li>
+                    <a class="dropdown-item"
+                        href="attendance.html?chamber=house">
+                        House
+                    </a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item"
+                        href="attendance.html?chamber=senate">
+                        Senate
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- Party Loyalty -->
+        <div class="dropdown">
+
+            <a class="btn btn-light dropdown-toggle nav-link"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown">
+
+                Party Loyalty
+
+            </a>
+
+            <ul class="dropdown-menu">
+
+                <li>
+                    <a class="dropdown-item"
+                        href="loyalty.html?chamber=house">
+                        House
+                    </a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item"
+                        href="loyalty.html?chamber=senate">
+                        Senate
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+            </div>
+
+        </nav>
+
+<main class="container mt-4">
+
+    <h2 id="title"></h2>
+
+    <div class="row">
+
+        <div class="col-md-8">
+
+            <h3>Attendance</h3>
+
+            <p id="description"></p>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h4>At a Glance</h4>
+
+            <table class="table table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Party</th>
+                        <th>Democrat</th>
+                        <th>Republican</th>
+                        <th>Independent</th>
+                    </tr>
+                </thead>
+
+                <tbody id="missed-votes-data">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <h4>Least Engaged (Bottom 10% Attendance)</h4>
+
+            <table class="table table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Missed Votes</th>
+                    </tr>
+                </thead>
+
+                <tbody id="least-engaged-data">
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <h4>Most Engaged (Top 10% Attendance)</h4>
+
+            <table class="table table-striped">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Missed Votes</th>
+                    </tr>
+                </thead>
+
+                <tbody id="most-engaged-data">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center py-3 mt-4 border-top">
+        © 2026 TGIF | All Rights Reserved
+    </footer>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript -->
+    <script type="module" src="/statistics.js"></script>
+</body>
+</html>

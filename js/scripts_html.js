@@ -59,7 +59,11 @@ export const parties = {
 
 export async function fetchJson(url) {
     const response = await fetch(url);
-    return await response.json();
+    const data = await response.json();
+
+    data.statistics = {};
+
+    return data;
 }
 
 export function makeStatesMenu() {
@@ -123,17 +127,186 @@ export function makeMemberRows(data, selectedParties, selectedState) {
             const votes =
                 member.votes_with_party_pct ?? "N/A";
 
+            let years;
+
+            if (member.seniority) {
+                years = member.seniority;
+            } else {
+                years = new Date(member.end_date).getFullYear() -
+                        new Date(member.begin_date).getFullYear();
+            }
+
             rows += `
                 <tr>
                     <td>${memberName}</td>
                     <td>${member.party}</td>
                     <td>${member.state}</td>
-                    <td>${member.seniority}</td>
+                    <td>${years}</td>
                     <td>${votes}</td>
                 </tr>
             `;
 
         });
+
+    return rows;
+}
+
+export function makeMissedVoteRows(missed) {
+
+    return `
+        <tr>
+            <td>Missed Votes</td>
+            <td>${missed.D.toFixed(2)}%</td>
+            <td>${missed.R.toFixed(2)}%</td>
+            <td>${missed.ID.toFixed(2)}%</td>
+        </tr>
+    `;
+
+}
+
+export function makeLeastEngagedRows(members) {
+
+    let rows = "";
+
+    members.forEach(member => {
+
+        const fullName =
+            `${member.first_name}
+            ${member.middle_name || ""}
+            ${member.last_name}`;
+
+        rows += `
+            <tr>
+                <td>${fullName}</td>
+                <td>${member.missed_votes}</td>
+            </tr>
+        `;
+
+    });
+
+    return rows;
+}
+
+export function makeMostEngagedRows(members) {
+
+    let rows = "";
+
+    members.forEach(member => {
+
+        const fullName =
+            `${member.first_name}
+            ${member.middle_name || ""}
+            ${member.last_name}`;
+
+        rows += `
+            <tr>
+                <td>${fullName}</td>
+                <td>${member.missed_votes}</td>
+            </tr>
+        `;
+
+    });
+
+    return rows;
+}
+
+export function makeLoyaltyRows(counts, loyalty) {
+
+    let rows = "";
+
+    const partyNames = {
+        D: "Democrat",
+        R: "Republican",
+        ID: "Independent"
+    };
+
+    Object.keys(partyNames).forEach(party => {
+
+        const loyaltyValue = loyalty[party];
+
+        const formattedLoyalty =
+            Number.isNaN(loyaltyValue)
+                ? "N/A"
+                : loyaltyValue.toFixed(2) + "%";
+
+        rows += `
+            <tr>
+                <td>${partyNames[party]}</td>
+                <td>${counts[party]}</td>
+                <td>${formattedLoyalty}</td>
+            </tr>
+        `;
+
+    });
+
+    return rows;
+}
+
+export function makeLeastLoyalRows(members) {
+
+    let rows = "";
+
+    members.forEach(member => {
+
+        const fullName =
+            `${member.first_name}
+            ${member.middle_name || ""}
+            ${member.last_name}`;
+
+        const loyalty =
+            member.votes_against_party_pct;
+
+        const formattedLoyalty =
+            loyalty !== null &&
+            loyalty !== undefined &&
+            !Number.isNaN(loyalty)
+                ? loyalty.toFixed(2) + "%"
+                : "N/A";
+
+        rows += `
+            <tr>
+                <td>${fullName}</td>
+                <td>${member.party}</td>
+                <td>${formattedLoyalty}</td>
+            </tr>
+        `;
+
+    });
+
+    return rows;
+}
+
+
+export function makeMostLoyalRows(members) {
+
+    let rows = "";
+
+    members.forEach(member => {
+
+        const fullName =
+            `${member.first_name}
+            ${member.middle_name || ""}
+            ${member.last_name}`;
+
+        const loyalty =
+            member.votes_with_party_pct;
+
+        const formattedLoyalty =
+            loyalty !== null &&
+            loyalty !== undefined &&
+            !Number.isNaN(loyalty)
+                ? loyalty.toFixed(2) + "%"
+                : "N/A";
+
+        rows += `
+            <tr>
+                <td>${fullName}</td>
+                <td>${member.party}</td>
+                <td>${formattedLoyalty}</td>
+            </tr>
+        `;
+
+    });
 
     return rows;
 }
